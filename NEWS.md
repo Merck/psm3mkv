@@ -1,3 +1,7 @@
+# psm3mkv (development version)
+
+- Fix bug in `graph_psm_survs()`: survival was calculated at times 1, 2, 3, ... rather than at the times given in `timevar`. Where a hazard cannot be integrated to a given time, survival is now returned as `NA` with a warning.
+
 # psm3mkv 0.3.3 (July 2026)
 
 - Updated `create_dummydata("pharmaonc")` for breaking changes from new version of `pharmaverseadam`
