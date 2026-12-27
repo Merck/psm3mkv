@@ -1,6 +1,7 @@
 # psm3mkv (development version)
 
 - Fix bug in `graph_psm_survs()`: survival was calculated at times 1, 2, 3, ... rather than at the times given in `timevar`. Where a hazard cannot be integrated to a given time, survival is now returned as `NA` with a warning.
+- Fix bug in `fit_ends_mods_spl()`: some fitted splines were overwritten, or empty entries were returned, when `knot_set` and `scale_set` had different lengths.
 
 # psm3mkv 0.3.3 (July 2026)
 

@@ -138,3 +138,19 @@ test_that("findbest_survreg finds the best fits by min BIC", {
   expect_equal(find_bestfit(mf1$pfs, "bic")$fit$res[,1], mf1$pfs[[bestb_pfs]]$result$res[,1])
   expect_equal(find_bestfit(mf1$os, "bic")$fit$res[,1], mf1$os[[bestb_os]]$result$res[,1])
 })
+
+# Numbers of knots and scales need not match
+
+test_that("All splines are returned when knot_set and scale_set differ in length", {
+  check_specs <- function(knot_set, scale_set) {
+    fits <- fit_ends_mods_spl(bosonc, knot_set=knot_set, scale_set=scale_set)$os
+    expect_length(fits, length(knot_set)*length(scale_set))
+    expect_equal(purrr::map_dbl(fits, ~.x$result$k),
+                 rep(knot_set, each=length(scale_set)))
+    expect_equal(purrr::map_chr(fits, ~.x$result$aux$scale),
+                 rep(scale_set, times=length(knot_set)))
+    expect_no_error(find_bestfit(fits, "aic"))
+  }
+  check_specs(1:2, c("hazard", "odds", "normal"))
+  check_specs(1:3, "hazard")
+})
