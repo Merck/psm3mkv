@@ -43,13 +43,11 @@ vonelookup <- function(oneindexval, indexvec, valvec, method="geom") {
   loc <- match(1, (oneindexval>=indexvec)*(oneindexval<=dplyr::lead(indexvec)))
   indexrange <- indexvec[loc:(loc+1)]
   valrange <- valvec[loc:(loc+1)]
-  dplyr::case_when(
-    method == "floor" ~ dplyr::if_else(oneindexval==indexrange[2], valrange[2], valrange[1]),
-    method == "ceiling" ~ dplyr::if_else(oneindexval==indexrange[1], valrange[1], valrange[2]),
-    method == "arith" ~ (valrange[1]*(indexrange[2]-oneindexval) + valrange[2]*(oneindexval-indexrange[1])) / (indexrange[2]-indexrange[1]),
-    method == "geom" ~ ((valrange[1]^(indexrange[2]-oneindexval)) * (valrange[2]^(oneindexval-indexrange[1]))) ^ (1/(indexrange[2]-indexrange[1])),
-    .default = ((valrange[1]^(indexrange[2]-oneindexval)) * (valrange[2]^(oneindexval-indexrange[1]))) ^ (1/(indexrange[2]-indexrange[1]))
-  )
+  # Return values dependent on method (defaulting to "geom"/geometric)
+  if (method == "floor") {dplyr::if_else(oneindexval==indexrange[2], valrange[2], valrange[1])}
+  else if (method == "ceiling") {dplyr::if_else(oneindexval==indexrange[1], valrange[1], valrange[2])}
+  else if (method == "arith" ) {(valrange[1]*(indexrange[2]-oneindexval) + valrange[2]*(oneindexval-indexrange[1])) / (indexrange[2]-indexrange[1])}
+  else {((valrange[1]^(indexrange[2]-oneindexval)) * (valrange[2]^(oneindexval-indexrange[1]))) ^ (1/(indexrange[2]-indexrange[1]))}
 }
 
 #' VLOOKUP function

@@ -50,7 +50,7 @@ test_that("Multivalue exact lookups produce the same combined result", {
   expect_equal(vlookup(looktab1$ind[mval], looktab1$ind, looktab1$val, method="arith"), looktab1$val[mval])
   expect_equal(vlookup(looktab1$ind[mval], looktab1$ind, looktab1$val, method="geom"), looktab1$val[mval])
   expect_equal(vlookup(looktab1$ind[mval], looktab1$ind, looktab1$val, method="garbage"), looktab1$val[mval])
-  expect_equal(vlookup(looktab1$ind[mval], looktab1$ind, looktab1$val, method=NA), looktab1$val[mval])
+  expect_equal(vlookup(looktab1$ind[mval], looktab1$ind, looktab1$val, method=""), looktab1$val[mval])
 })
 
 # Single values with interpolations

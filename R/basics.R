@@ -422,13 +422,11 @@ calc_rmd <- function(Tw, type=NA, spec=NA, survobj=NULL){
 # give_noparams_par("llogis")
 give_noparams_par <- function(dist) {
   if (length(dist)!=1) stop("Multiple distributions entered, may call only one.")
-  dplyr::case_when(
-    dist=="exp" ~ 1,
-    dist=="weibull" | dist=="weibullPH" | dist=="llogis" | dist=="lnorm" ~ 2,
-    dist=="gamma" | dist=="gompertz" ~ 2,
-    dist=="gengamma" | dist=="gengamma.orig" ~ 3,
-    .default = NA
-  )
+  # Return 1, 2 or 3 depending on functional form  
+  if (dist=="exp") {1}
+  else if (dist=="weibull" | dist=="weibullPH" | dist=="llogis" | dist=="lnorm" | dist=="gamma" | dist=="gompertz") {2}
+  else if (dist=="gengamma" | dist=="gengamma.orig") {3}
+  else {NA}
 }
   
 #' Number of parameters used by parametric statistical distributions
