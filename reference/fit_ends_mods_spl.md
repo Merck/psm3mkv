@@ -45,12 +45,12 @@ fit_ends_mods_spl(
 - knot_set:
 
   is a vector of the numbers of knots to consider, following
-  [`flexsurv::flexsurvspline()`](http://chjackson.github.io/flexsurv-dev/reference/flexsurvspline.md)).
+  [`flexsurv::flexsurvspline()`](https://chjackson.github.io/flexsurv/reference/flexsurvspline.html)).
 
 - scale_set:
 
   is a vector of the spline scales to consider, following
-  [`flexsurv::flexsurvspline()`](http://chjackson.github.io/flexsurv-dev/reference/flexsurvspline.md)).
+  [`flexsurv::flexsurvspline()`](https://chjackson.github.io/flexsurv/reference/flexsurvspline.html)).
 
 - expvar:
 
@@ -61,7 +61,7 @@ fit_ends_mods_spl(
 A list by endpoint, then distribution, each containing two components:
 
 - result: A list of class
-  [flexsurv::flexsurvspline](http://chjackson.github.io/flexsurv-dev/reference/flexsurvspline.md)
+  [flexsurv::flexsurvspline](https://chjackson.github.io/flexsurv/reference/flexsurvspline.html)
   containing information about the fitted model.
 
 - error: Any error message returned on fitting the regression (NULL

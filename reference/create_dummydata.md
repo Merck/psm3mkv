@@ -16,7 +16,7 @@ create_dummydata(dsname)
   Dataset name, as follows:
 
   - `flexbosms` provides a dataset based on
-    [`flexsurv::bosms3()`](http://chjackson.github.io/flexsurv-dev/reference/bos.md).
+    [`flexsurv::bosms3()`](https://chjackson.github.io/flexsurv/reference/bos.html).
     This contains all the fields necessary for
     [psm3mkv](https://merck.github.io/psm3mkv/reference/psm3mkv-package.md).
     Durations have been converted from months in the original dataset to

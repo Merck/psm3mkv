@@ -24,7 +24,7 @@ calc_rmd(Tw, type = NA, spec = NA, survobj = NULL)
 
   is a list comprising: If type=="par": `dist` is the statistical
   distribution (named per
-  [flexsurv::flexsurvreg](http://chjackson.github.io/flexsurv-dev/reference/flexsurvreg.md))
+  [flexsurv::flexsurvreg](https://chjackson.github.io/flexsurv/reference/flexsurvreg.html))
   and `pars` is a vector of the parameters for that distribution.
 
   - Exponential distribution (`exp`) requires the rate parameter.
@@ -48,7 +48,7 @@ calc_rmd(Tw, type = NA, spec = NA, survobj = NULL)
 
   - `gamma` - Vector of parameters describing the baseline spline
     function, as described in
-    [flexsurv::flexsurvspline](http://chjackson.github.io/flexsurv-dev/reference/flexsurvspline.md).
+    [flexsurv::flexsurvspline](https://chjackson.github.io/flexsurv/reference/flexsurvspline.html).
     This may be supplied as a vector with number of elements equal to
     the length of knots, in which case the parameters are common to all
     times. Alternatively a matrix may be supplied, with rows
@@ -57,11 +57,11 @@ calc_rmd(Tw, type = NA, spec = NA, survobj = NULL)
 
   - `knots` - Vector of locations of knots on the axis of log time,
     supplied in increasing order. Unlike in
-    [flexsurv::flexsurvspline](http://chjackson.github.io/flexsurv-dev/reference/flexsurvspline.md),
+    [flexsurv::flexsurvspline](https://chjackson.github.io/flexsurv/reference/flexsurvspline.html),
     these include the two boundary knots.
 
   - `scale` - Either "hazard", "odds", or "normal", as described in
-    [flexsurv::flexsurvspline](http://chjackson.github.io/flexsurv-dev/reference/flexsurvspline.md).
+    [flexsurv::flexsurvspline](https://chjackson.github.io/flexsurv/reference/flexsurvspline.html).
     With the default of no knots in addition to the boundaries, this
     model reduces to the Weibull, log-logistic and log-normal
     respectively. The scale must be common to all times.
@@ -69,9 +69,9 @@ calc_rmd(Tw, type = NA, spec = NA, survobj = NULL)
 - survobj:
 
   is a survival fit object from
-  [flexsurv::flexsurvspline](http://chjackson.github.io/flexsurv-dev/reference/flexsurvspline.md)
+  [flexsurv::flexsurvspline](https://chjackson.github.io/flexsurv/reference/flexsurvspline.html)
   or
-  [flexsurv::flexsurvreg](http://chjackson.github.io/flexsurv-dev/reference/flexsurvreg.md)
+  [flexsurv::flexsurvreg](https://chjackson.github.io/flexsurv/reference/flexsurvreg.html)
 
 ## Value
 

@@ -55,38 +55,38 @@ fit_ends_mods_par(
 - ppd.dist:
 
   Vector of distributions (named per
-  [`flexsurv::flexsurvreg()`](http://chjackson.github.io/flexsurv-dev/reference/flexsurvreg.md))
+  [`flexsurv::flexsurvreg()`](https://chjackson.github.io/flexsurv/reference/flexsurvreg.html))
   to be fitted to Pre-Progression Death (PPD).
 
 - ttp.dist:
 
   Vector of distributions (named per
-  [`flexsurv::flexsurvreg()`](http://chjackson.github.io/flexsurv-dev/reference/flexsurvreg.md))
+  [`flexsurv::flexsurvreg()`](https://chjackson.github.io/flexsurv/reference/flexsurvreg.html))
   to be fitted to Time To Progression (TTP).
 
 - pfs.dist:
 
   Vector of distributions (named per
-  [`flexsurv::flexsurvreg()`](http://chjackson.github.io/flexsurv-dev/reference/flexsurvreg.md))
+  [`flexsurv::flexsurvreg()`](https://chjackson.github.io/flexsurv/reference/flexsurvreg.html))
   to be fitted to Progression-Free Survival (PFS).
 
 - os.dist:
 
   Vector of distributions (named per
-  [`flexsurv::flexsurvreg()`](http://chjackson.github.io/flexsurv-dev/reference/flexsurvreg.md))
+  [`flexsurv::flexsurvreg()`](https://chjackson.github.io/flexsurv/reference/flexsurvreg.html))
   to be fitted to Overall Survival (OS).
 
 - pps_cf.dist:
 
   Vector of distributions (named per
-  [`flexsurv::flexsurvreg()`](http://chjackson.github.io/flexsurv-dev/reference/flexsurvreg.md))
+  [`flexsurv::flexsurvreg()`](https://chjackson.github.io/flexsurv/reference/flexsurvreg.html))
   to be fitted to Post Progression Survival, where time is from baseline
   (clock forward).
 
 - pps_cr.dist:
 
   Vector of distributions (named per
-  [`flexsurv::flexsurvreg()`](http://chjackson.github.io/flexsurv-dev/reference/flexsurvreg.md))
+  [`flexsurv::flexsurvreg()`](https://chjackson.github.io/flexsurv/reference/flexsurvreg.html))
   to be fitted to Post Progression Survival, where time is from
   progression (clock reset).
 
