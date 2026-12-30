@@ -282,19 +282,22 @@ graph_psm_survs <- function(timevar, endpoint, ptdata, dpam, psmtype) {
   haz_adj <- function(time) {
     pickout_psmhaz(time, endpoint, ptdata, dpam, psmtype)$adj
   }
-  # Unadjusted cumulative hazard
-  cumhaz_unadj <- function(time) {
-    intU <- stats::integrate(haz_unadj, lower=0, upper=time)
-    if (intU$message=="OK") intU$value else NA
+  # Cumulative hazard to a given time, or NA (with a warning) if it cannot be integrated
+  cumhaz <- function(hazfn, time) {
+    if (time==0) {return(0)}
+    tryCatch({
+      int <- stats::integrate(hazfn, lower=0, upper=time)
+      if (int$message=="OK") int$value else NA_real_
+    },
+    error = function(cond) {
+      warning("Cannot integrate ", endpoint, " hazard to time ", time, ": ",
+              conditionMessage(cond), call.=FALSE)
+      NA_real_
+    })
   }
-  # Adjusted cumulative hazard
-  cumhaz_adj <- function(time) {
-    intA <- stats::integrate(haz_adj, lower=0, upper=time)
-    if (intA$message=="OK") intA$value else NA
-  }
-  # Calculate cumulative hazards
-  cumH_unadj <- seq(timevar) |> purrr::map_dbl(~cumhaz_unadj(.x))
-  cumH_adj <- seq(timevar) |> purrr::map_dbl(~cumhaz_adj(.x))
+  # Calculate cumulative hazards at each requested time
+  cumH_unadj <- timevar |> purrr::map_dbl(~cumhaz(haz_unadj, .x))
+  cumH_adj <- timevar |> purrr::map_dbl(~cumhaz(haz_adj, .x))
   # Calculate survival values
   S_unadj <- exp(-cumH_unadj)
   S_adj <- exp(-cumH_adj)

@@ -51,7 +51,7 @@ fit_mods_spl <- function(durn1, durn2=NA, evflag,
   # Fill list entries with spline models
   for (k in seq(knot_set)) {
     for (s in seq(scale_set)) {
-      entry <- s+(k-1)*length(knot_set)
+      entry <- s+(k-1)*length(scale_set)
       # If there is an explanatory variable
       if (!is.na(expvar[1])) {
         multispl[[entry]] <- sflexsurvspline(

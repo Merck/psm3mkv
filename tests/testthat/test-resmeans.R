@@ -215,3 +215,17 @@ test_that("Including discounting reduces the mean", {
   expect_gte(rmd_pf_psm(params, Ty=15), rmd_pf_psm(params, Ty=15, discrate=0.03))
   expect_gte(rmd_os_psm(params, Ty=15), rmd_os_psm(params, Ty=15, discrate=0.03))
 })
+
+test_that("Discounting applies to patients starting in the PD state", {
+  Ty <- 10
+  discrate <- 0.03
+  calc_exp <- function(survobj) {
+    stats::integrate(
+      function(x) (1+discrate)^(-convert_wks2yrs(x)) * calc_surv(x, survobj=survobj),
+      0, convert_yrs2wks(Ty))$value
+  }
+  expect_equal(rmd_pd_stm_cf(params, Ty=Ty, starting=c(0, 1, 0), discrate=discrate),
+               calc_exp(params$pps_cf))
+  expect_equal(rmd_pd_stm_cr(params, Ty=Ty, starting=c(0, 1, 0), discrate=discrate),
+               calc_exp(params$pps_cr))
+})

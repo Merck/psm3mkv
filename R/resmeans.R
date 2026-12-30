@@ -186,7 +186,9 @@ rmd_pd_stm_cf <- function(dpam, Ty=10, starting=c(1, 0, 0), discrate=0) {
   int_pf <- SimplicialCubature::adaptIntegrateSimplex(integrand_pf, S)
   # Integrand PD = S_OS(x2)/S_OS(x1) - warning lifetable constraint cannot be computed
   integrand_pd <- function(x) {
-    calc_surv(x, survobj=dpam$pps_cf)
+    vn <- (1+discrate)^(-convert_wks2yrs(x))
+    spps <- calc_surv(x, survobj=dpam$pps_cf)
+    vn*spps
   }
   int_pd <- stats::integrate(integrand_pd, 0, Tw)
   # Mean sojourn given starting vector
