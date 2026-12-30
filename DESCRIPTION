@@ -1,6 +1,6 @@
 Package: psm3mkv
 Title: Evaluate Partitioned Survival and State Transition Models
-Version: 0.3.3
+Version: 0.3.4
 Authors@R: c(
     person("Dominic", "Muston", , "dom.muston@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-4876-7940")),
