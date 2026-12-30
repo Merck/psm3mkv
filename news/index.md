@@ -5,7 +5,8 @@
 ## psm3mkv 0.3.4 (December 2026)
 
 Three bug fixes with thanks to
-[@nitin-alex](https://github.com/nitin-alex): - Fix bug in
+[@nitin-alex](https://github.com/nitin-alex), and small efficiency: -
+Fix bug in
 [`graph_psm_survs()`](https://merck.github.io/psm3mkv/reference/graph_psm_survs.md):
 survival was calculated at times 1, 2, 3, … rather than at the times
 given in `timevar`. Where a hazard cannot be integrated to a given time,
@@ -15,7 +16,10 @@ some fitted splines were overwritten, or empty entries were returned,
 when `knot_set` and `scale_set` had different lengths. - Fix bug in
 [`calc_allrmds()`](https://merck.github.io/psm3mkv/reference/calc_allrmds.md):
 post-progression time in the STM-CF model was not fully discounted when
-`cuttime` was greater than zero and `rmdmethod="int"`.
+`cuttime` was greater than zero and `rmdmethod="int"`. - Slight
+efficiency improvement by replacing
+[`case_when()`](https://dplyr.tidyverse.org/reference/case-and-replace-when.html)s
+with if/elses.
 
 ## psm3mkv 0.3.3 (July 2026)
 
