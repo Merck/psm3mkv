@@ -185,22 +185,6 @@ pickout_psmhaz <- function(timevar, endpoint=NA, ptdata, dpam, psmtype) {
     h_adj <- allhaz$adj$pps
   }
   else {h_unadj <- h_adj <- NA}
-  #h_unadj <- dplyr::case_when(
-  #  endpoint=="TTP" ~ allhaz$unadj$ttp,
-  #  endpoint=="PPD" ~ allhaz$unadj$ppd,
-  #  endpoint=="PFS" ~ allhaz$unadj$pfs,
-  #  endpoint=="OS" ~ allhaz$unadj$os,
-  #  endpoint=="PPS" ~ allhaz$unadj$pps,
-  #  .default = NA
-  #)
-  #h_adj <- dplyr::case_when(
-  #  endpoint=="TTP" ~ allhaz$adj$ttp,
-  #  endpoint=="PPD" ~ allhaz$adj$ppd,
-  #  endpoint=="PFS" ~ allhaz$adj$pfs,
-  #  endpoint=="OS" ~ allhaz$adj$os,
-  #  endpoint=="PPS" ~ allhaz$adj$pps,
-  #  .default = NA
-  #)
   # Return adjusted and unadjusted hazard
   return(list(adj=h_adj, unadj=h_unadj, alladj=allhaz$adj))
 }
